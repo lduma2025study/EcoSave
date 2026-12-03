@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EcoSave</title>
+  <style>
+    body { font-family: Arial; background: #0a0a0a; color: white; text-align: center; padding: 20px; }
+    .card { background: #1a1a1a; padding: 20px; border-radius: 15px; margin: 20px auto; max-width: 400px; }
+    button { background: #00c853; color: white; border: none; padding: 12px 20px; border-radius: 10px; font-size: 16px; }
+    input { padding: 10px; border-radius: 8px; border: none; width: 80%; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h1>EcoSave</h1>
+  <p>App that helps people rise by saving money little by little</p>
+  <div class="card">
+    <h2>Your Savings</h2>
+    <h1 id="total">R0</h1>
+    <input type="number" id="amount" placeholder="Enter amount e.g. 50">
+    <br>
+    <button onclick="addMoney()">Add Money</button>
+    <p id="message"></p>
+  </div>
+  <script>
+    let total = 0;
+    function addMoney() {
+      let amt = document.getElementById('amount').value;
+      if(amt > 0) {
+        total = total + parseInt(amt);
+        document.getElementById('total').innerText = 'R' + total;
+        document.getElementById('message').innerText = 'Well done! You are rising little by little!';
+        document.getElementById('amount').value = '';
+      }
+    }
+  </script>
+</body>
+</html>
